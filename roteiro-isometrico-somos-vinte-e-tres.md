@@ -2,7 +2,7 @@
 
 **Fase 1: Sanatório Santa Luzia** · **Interlúdio: Jardim Fechado** · **Fase 2: O Albatroz**
 
-Versão do mesmo jogo, com a câmera trocada de primeira pessoa para vista isométrica. O título, os personagens, a época, o lugar, a trama e a lanterna como luz principal permanecem. O sanatório ficou maior, a partida ficou mais longa e o prédio ganhou perseguidores. Entre a Fase 1 e a Fase 2, o grupo atravessa à noite um jardim fechado, cheio de arbustos. A história termina do mesmo jeito. Este texto descreve o jogo; não é implementação.
+Versão do mesmo jogo, com a câmera trocada de primeira pessoa para vista isométrica. O título, os personagens, a época, o lugar, a trama e a lanterna como luz principal permanecem. O sanatório ficou maior, a partida ficou mais longa e o prédio ganhou perseguidores. Entre a Fase 1 e a Fase 2, o grupo atravessa à noite um jardim fechado, cheio de arbustos. A lanterna gasta pilha, e a imagem leva granulado de filme. A história termina do mesmo jeito. Este texto descreve o jogo; não é implementação.
 
 | | |
 |---|---|
@@ -49,7 +49,7 @@ Fica:
 - Outubro de 1998, Pedra Branca, o Sanatório e o Albatroz.
 - O cooperativo de 1 a 4, o lobby na Garagem do Téo e a câmera isométrica.
 - As duas fases, a ordem das cenas, os checkpoints, a Sineta, o desmaio e o resgate, os sons coletivos e a escolha de separar ou ficar juntos. O jardim entra entre as fases e não muda esses fins.
-- A lanterna de cada jogador como luz principal.
+- A lanterna de cada jogador como luz principal. Agora ela depende de pilha, e a pilha é recurso limitado.
 - A regra: o que é olhado não muda. O que está amarrado pela corda vermelha de Elias também não muda.
 - O fim de cada fase: Elias fica para trás; no navio, o Passageiro é derrotado com o nome, a água, o olhar e as oito badaladas.
 - Sem armas letais. O pé de cabra continua sendo ferramenta. Nesta versão, ele e ferramentas parecidas também servem para atordoar, por pouco tempo.
@@ -64,6 +64,8 @@ Muda:
 - O Sanatório ganha salas e corredores. A Fase 1 passa de cerca de 50 minutos para 70–75.
 - Entre a Fase 1 e a Fase 2 entra o Jardim Fechado, à noite, com muitos arbustos. O jogo completo passa a cerca de **2h16–2h30**.
 - Entram perseguidores no prédio. O combate é raro. A maioria fica. O grupo não esvazia o Sanatório. No jardim, a mesma regra vale para quem ronda os arbustos.
+- A pilha da lanterna acaba. O jogador acha pilhas no mapa e as guarda no inventário, junto com chaves, munição, remédio e o pé de cabra.
+- A imagem final leva granulado de filme, mais forte no escuro e com a lanterna acesa.
 
 ---
 
@@ -92,6 +94,7 @@ Os perseguidores do prédio têm sprite, porque o grupo precisa vê-los para des
 - Usar pixel ou pintura só se a silhueta do personagem continuar clara a essa distância de câmera. O acabamento pode mudar; a leitura no escuro não.
 - Repetir pouco o corredor. O prédio maior pede alas com piso, azulejo e pé-direito diferentes, para o jogador saber onde está quando o corredor muda.
 - Não copiar personagens, lugares ou interface de *Enigma do Medo*. A proximidade é de câmera, luz e composição.
+- O granulado de filme é exigência de pós-processamento, não enfeite opcional. Ver seção 5.
 
 ---
 
@@ -115,10 +118,57 @@ Regras da luz:
 - Nada se ilumina para mostrar o Passageiro. A luz serve para mostrar o que mudou, e para achar o perseguidor que já está no corredor.
 - Elias não precisa de lanterna. O lampião dele é luz quente, curta, e não substitui o olhar dos jogadores. Na despedida, a última imagem dele é o lampião se afastando.
 - No lobby e na Kombi, a luz é quente e a lanterna quase não faz falta. O medo começa quando a porta da Kombi fecha e a única luz útil passa a ser a lanterna.
+- Sem pilha, a lanterna apaga ou fica muito fraca. A regra completa está na seção 4.1. Uma lanterna apagada não estende o olhar até 25 m.
+
+### 4.1 Pilha da lanterna
+
+A pilha é recurso limitado, no espírito dos survival horrors clássicos. Não se compra pilha durante a partida. O jogador acha pilha no mapa e decide quando gastar.
+
+- Cada lanterna começa a Fase 1 com **uma pilha**, já encaixada, pela metade. A lanterna de latão da Nina segue a mesma regra.
+- Com a lanterna acesa, a pilha gasta. Parado no escuro gasta menos. Correndo, ou com o cone tremulando perto do Passageiro, gasta mais.
+- Quando a carga acaba, a lanterna **apaga**. Se ainda resta um resto mínimo, ela fica **muito fraca**: um círculo curto aos pés, sem cone de olhar. Nos dois casos, o jogador deixa de ter a luz principal.
+- Sem cone, o olhar cai para o alcance curto do escuro, até 8 m, e só na direção em que o personagem está virado. Corredor que muda e investida do Passageiro ficam mais difíceis. A partida continua jogável: luar, luz prática e a lanterna de um colega ainda mostram o caminho.
+- Pilha achada vai para o inventário. Usar uma pilha troca a carga da lanterna. A pilha velha sai e não volta a servir.
+- A pilha pode ser passada de mão em mão, como os outros itens. Cada jogador cuida da própria lanterna.
+- No lobby, a lanterna não gasta pilha. No jardim e no navio, a mesma regra da Fase 1 continua. No navio há menos pilhas do que no Sanatório.
+- Lugares onde a pilha aparece, sem virar lista fechada: gaveta da guarita, armário da Enfermaria, caixa da lavanderia, prateleira da farmácia, galpão do jardim, paiol do convés, camarote. Nenhuma pista essencial depende de uma pilha específica. Sempre há pilha bastante para terminar, se o grupo não deixar a lanterna acesa à toa.
+
+### 4.2 Inventário
+
+O inventário segue o survival horror clássico: poucos espaços, item que ocupa lugar, escolha do que carregar. Não é uma bolsa sem fundo.
+
+Cada jogador tem o próprio inventário. Itens podem ser passados a um colega ao lado.
+
+| Item | O que faz no inventário |
+|---|---|
+| **Pilha** | Troca a carga da lanterna. Ocupa um espaço. Pode empilhar até 2 no mesmo espaço. |
+| **Chave** | Abre a porta ou o cadeado correspondente. Não empilha. A chave da Ala Leste e a Chave da Porta do Mar são exemplos. |
+| **Munição** | Carga de atordoar, pouca, para o sinalizador de mão achado no mapa. Não mata. Ocupa espaço e empilha até 4. Sem o sinalizador, a munição só pesa. |
+| **Remédio** | Atadura ou sal. Encurta o estado abalado. Não substitui o resgate do desmaiado. |
+| **Pé de cabra** | Ferramenta e atordoamento. Ocupa um espaço. Se o Téo não está em jogo, o pé de cabra começa no banco da Kombi e alguém precisa pegá-lo. |
+| **Sineta, caderno, fita, página** | Itens de história. Ocupam espaço enquanto estão com o jogador. |
+
+O walkie e a lanterna não ocupam espaço: ficam no corpo. Abrir o inventário não pausa o mundo no cooperativo. No solo, abrir o inventário pausa.
+
+A munição não transforma o jogo em tiro. O combate continua raro. O sinalizador atordoa um perseguidor a curta distância e gasta uma carga. Contra o Passageiro, a munição não faz efeito.
 
 ---
 
-## 5. Câmera isométrica
+## 5. Granulado de filme
+
+A imagem final leva **granulado de filme** por pós-processamento. É exigência desta versão, não um filtro que se desliga para "ver melhor".
+
+- O ruído cobre a imagem inteira, como grão de película, não como chuvisco de televisão.
+- É mais forte nas áreas escuras: breu fora do cone, canto de sala, sebe do jardim, porão do navio.
+- Com a lanterna acesa, o grão aumenta um pouco, sobretudo na borda do cone e no escuro logo além da luz. A lanterna revela e, ao mesmo tempo, suja a imagem.
+- Com a lanterna apagada ou muito fraca, o grão no escuro fica ainda mais pesado. Isso ajuda a sentir a falta da pilha, sem esconder de todo o chão.
+- No lobby e na Garagem, o grão existe e é mais leve. A partir da Cena 0, ele sobe.
+- O grão não pode apagar o cone no chão, a silhueta do colega nem o texto de uma pista iluminada. Se a pista não se lê, o grão está forte demais.
+- Não copiar interface, personagens ou lugares de outro jogo. A referência é só o peso do grão sobre o escuro e sobre a luz da lanterna.
+
+---
+
+## 6. Câmera isométrica
 
 Durante toda a partida, inclusive no lobby, a câmera é isométrica e acompanha o grupo.
 
@@ -134,7 +184,7 @@ A câmera mostra a sala. Ela não é o olho do personagem. Essa separação é a
 
 ---
 
-## 6. Olhar, na vista isométrica
+## 7. Olhar, na vista isométrica
 
 **Regra-mãe:** o Passageiro só se move por espaço que nenhum jogador está olhando. Ele vem por trás do olhar, não por trás da câmera. Os perseguidores do prédio andam mesmo quando são vistos. Olhar não os prende. Olhar só mostra onde eles estão.
 
@@ -142,7 +192,7 @@ Um ponto está **olhado** quando todas estas condições valem:
 
 1. Está dentro do cone de olhar de algum jogador em pé. O cone tem a mesma direção da lanterna e abre uns 70 graus.
 2. Há linha livre até o ponto. Parede, porta fechada e curva fechada cortam o olhar.
-3. A distância é de até 15 m, ou até 25 m se o ponto estiver dentro da luz da lanterna.
+3. A distância é de até 15 m, ou até 25 m se o ponto estiver dentro da luz da lanterna. Com a lanterna apagada ou muito fraca por falta de pilha, o alcance cai para 8 m e o bônus de 25 m não vale.
 4. O jogador está em pé. Desmaiado não olha. Abalado olha, com alcance menor, igual ao da lanterna fraca.
 
 Também contam como olhar:
@@ -167,7 +217,7 @@ O que **não** conta como olhar:
 - Andar em fila, com o último olhando para trás.
 - Não ficar parado. Grupo parado por mais de 60 s fora de sala segura faz a pressão subir.
 - Tocar a Sineta, a partir da Capela. Ela só atrasa o Passageiro. Nunca mata. Contra os perseguidores do prédio, a Sineta não faz efeito.
-- Atordoar um perseguidor com o pé de cabra ou ferramenta parecida, só quando ele já está em cima. Ver seção 10.
+- Atordoar um perseguidor com o pé de cabra ou ferramenta parecida, só quando ele já está em cima. Ver seção 11.
 
 **Investida, vista de cima:** o aviso continua coletivo. Silêncio, depois respiração. O alvo vê a borda do quadro gelar. Os outros veem o vapor da respiração sair do sprite do alvo. O alvo tem o tempo de aproximação para virar o cone, ou um colega precisa apontar o cone para as costas dele. Se ninguém olhar, o alvo desmaia.
 
@@ -189,7 +239,7 @@ Salas seguras, onde o Passageiro não entra: Kombi, Arquivo por 60 s depois da f
 
 ---
 
-## 7. Corredores que mudam, na vista isométrica
+## 8. Corredores que mudam, na vista isométrica
 
 O Sanatório é feito de segmentos: corredor reto, curva, T, sala. Cada zona variável tem de duas a quatro variantes no mesmo encaixe. Com o prédio maior, há mais zonas variáveis: a Ala Leste, o anexo dos consultórios, o corredor de serviço, a Ala Oeste e a galeria dos Isolados.
 
@@ -214,7 +264,7 @@ Na Fase 2 a mesma regra vale para os conveses vivos: o convés, as cabines e os 
 
 ---
 
-## 8. Personagens
+## 9. Personagens
 
 | Personagem | Quem é | Como se lê na isometria |
 |---|---|---|
@@ -233,7 +283,7 @@ Personagem não escolhido não aparece. Os objetos dele ficam soltos: no banco d
 
 ---
 
-## 9. Sistemas que a vista não muda
+## 10. Sistemas que a vista não muda
 
 Estes sistemas continuam iguais ao jogo já escrito. A isometria só muda a maneira de vê-los.
 
@@ -244,10 +294,12 @@ Estes sistemas continuam iguais ao jogo já escrito. A isometria só muda a mane
 - **Rádios do Sanatório.** A Rádio Pedra Branca vaza distorcida. Desligar um rádio não adianta: ele volta quando ninguém olha.
 - **Escala de 1 a 4.** Todo quebra-cabeça funciona sozinho e em grupo. No solo, o tripé, as cordas vermelhas e as travas de mola cobrem o que faltaria de um segundo jogador.
 - **A Escolha.** Separar ou ficar juntos se decide andando, pela porta que cada um toma. Não há menu de votação.
+- **Pilha e inventário.** A pilha gasta com a lanterna acesa. Sem pilha, a lanterna apaga ou fica muito fraca. Pilhas, chaves, munição, remédio e o pé de cabra ocupam o inventário. Ver seções 4.1 e 4.2.
+- **Granulado.** A imagem leva grão de filme, mais forte no escuro e com a lanterna acesa. Ver seção 5.
 
 ---
 
-## 10. Perseguidores do Sanatório
+## 11. Perseguidores do Sanatório
 
 O Passageiro continua sendo a presença que a história resolve no navio. Os perseguidores são outra coisa: o que ficou no prédio depois de 1979. Não são pacientes. Pacientes continuam vítimas, e o jogo não os trata como inimigo.
 
@@ -273,7 +325,7 @@ Regras:
 
 ---
 
-## 11. O Sanatório maior
+## 12. O Sanatório maior
 
 O caminho da história é o mesmo. O prédio em volta ficou maior, para a Fase 1 caber em 70–75 minutos sem mudar quem são os personagens nem como a fase termina.
 
@@ -292,7 +344,7 @@ Esses lugares alongam o caminho, guardam perseguidores e às vezes uma pista sec
 
 ---
 
-## 12. Estrutura da Fase 1
+## 13. Estrutura da Fase 1
 
 Lobby fora da contagem. Depois, doze cenas. A ordem e o desfecho são os mesmos. Os tempos cresceram porque o prédio cresceu.
 
@@ -331,7 +383,7 @@ A Kombi para no fim da estrada de terra, faróis no portão do Sanatório, névo
 
 Objetivo: *Encontre a origem do sinal.*
 
-Todos têm lanterna e walkie. Os objetos de quem não foi escolhido estão no banco de trás. Os faróis são a última luz quente grande. Fora deles, só a lanterna e a névoa. A estrada até o portão é um pouco mais longa, e o muro do Sanatório aparece por trechos na névoa.
+Todos têm lanterna e walkie. Cada lanterna começa com uma pilha pela metade. No banco de trás há uma pilha extra para o grupo, além dos objetos de quem não foi escolhido. Os faróis são a última luz quente grande. Fora deles, só a lanterna e a névoa. A estrada até o portão é um pouco mais longa, e o muro do Sanatório aparece por trechos na névoa. O granulado de filme já está na imagem.
 
 ### Cena 1 — O Portão e o Pátio
 
@@ -455,7 +507,7 @@ O grupo não volta ainda à Garagem. O interlúdio do Jardim Fechado começa em 
 
 ---
 
-## 13. Interlúdio — Jardim Fechado
+## 14. Interlúdio — Jardim Fechado
 
 À noite, entre o Sanatório e o navio. Cerca de **16–20 minutos**. Câmera isométrica, lanterna como luz principal, cooperativo de 1 a 4. A regra continua: o que é olhado não muda.
 
@@ -472,6 +524,8 @@ O espírito do lugar é o de um jardim formal de castelo, fechado e noturno, com
 - A câmera mostra o topo dos arbustos. Isso não conta como olhar. O olhar continua sendo o cone no chão do caminho.
 - Um vão entre sebes só muda se nenhum cone o cobre, ninguém está dentro e o trecho não está amarrado. Elias não deixou corda vermelha aqui. O caminho até o portão do mar nunca some; pode alongar.
 - A lanterna tremula só se o Passageiro estiver perto. Ele não aparece de corpo no jardim. Ficam rastros: pegada molhada na terra, alga numa sebe, a corrente ao longe. A contagem continua com um a mais.
+- A pilha continua gastando no jardim. No galpão há uma pilha. Sem lanterna, a sebe vira parede preta e o grão no escuro pesa mais.
+- O granulado é mais forte entre os arbustos, onde quase tudo é escuro, e na borda do cone.
 
 **Quem ronda.** Os perseguidores do prédio não saem todos para o jardim. Aqui ronda **o Jardineiro**, um vulto de capa de oleado e tesoura de poda cega. Ele fica no jardim. O combate é raro. A tesoura do galpão e o pé de cabra atordoam por alguns segundos. Ele levanta e volta a rondar. O grupo pode afastá-lo de um portão, não limpar o jardim.
 
@@ -523,7 +577,7 @@ Checkpoint do interlúdio: a Fonte Sem Olhos, depois do J3. Se o grupo cair ali,
 
 ---
 
-## 14. Estrutura da Fase 2
+## 15. Estrutura da Fase 2
 
 O lobby continua a Garagem, depois do Jardim Fechado. Sobre a bancada, um mapa náutico com o Albatroz marcado a lápis. A câmera continua isométrica. A lanterna continua sendo a luz principal. No convés, a névoa come o cone mais cedo do que no Sanatório.
 
@@ -547,7 +601,7 @@ A Fase 2 fica um pouco mais longa, cerca de 50–55 minutos, com o mesmo navio e
 
 O acumulado usa o meio da faixa. Com a Fase 1 em 70–75 min e o Jardim Fechado em 16–20 min, o jogo completo fica em cerca de **2h16–2h30**, sem o lobby.
 
-Na Fase 2 o Passageiro não aparece, salvo na revelação da água. Até lá, rastros, ondulações e a corrente. A regra do cone e da lanterna é a mesma. Os perseguidores do Sanatório não embarcam.
+Na Fase 2 o Passageiro não aparece, salvo na revelação da água. Até lá, rastros, ondulações e a corrente. A regra do cone, da lanterna, da pilha e do granulado é a mesma. Há menos pilhas no navio do que no Sanatório. Os perseguidores do Sanatório não embarcam.
 
 ### Cena 0 — O Casco
 
@@ -615,7 +669,7 @@ Convés ao amanhecer. A névoa abre. O contador da filmadora mostra exatamente o
 
 ---
 
-## 15. Trama, do começo ao fim
+## 16. Trama, do começo ao fim
 
 Quatro jovens, ou menos, ouvem em Pedra Branca uma transmissão que se conta errado. Entram no Sanatório Santa Luzia atrás da origem. O prédio é maior do que a planta da entrada fazia parecer. Ele muda quando o cone da lanterna não está olhando. Pelos corredores andam perseguidores que ficaram ali; o grupo afasta um ou outro e segue, sem limpar o lugar. O Livro de Visitas já os contou com um a mais. A fita da Lurdes dá o nome Passageiro e as regras. Elias, que transmite às 3h07 há 37 anos, encontra o grupo na ponte que montou dentro da Casa de Caldeiras. A Sineta da Capela guarda o badalo do navio. O cofre da Diretoria guarda a chave do mar e a página sem nome. Na Cela 61, os desenhos de Elias dizem como acabar com aquilo, e ele fica para trás tocando os sininhos.
 
@@ -623,4 +677,4 @@ O bote leva o grupo, e o peso a mais, para fora do Sanatório. A corrente ainda 
 
 No Albatroz eles acham o nome Vigia, escrevem na linha 23, atraem o Passageiro ao Porão 3, fecham a água, olham todos ao mesmo tempo, devolvem o badalo e tocam oito vezes. A conta, pela primeira vez, fecha com o número de quem está ali.
 
-O que a vista isométrica acrescenta é o jeito de jogar essa história: o medo de não estar olhando, mesmo quando a câmera ainda mostra o corredor; a lanterna desenhando no chão quem está de vigia; o breu, fora do cone, como o lugar onde o Sanatório, o jardim e o navio podem mudar; e um caminho longo o bastante para a partida passar de duas horas sem que o fim mude.
+O que a vista isométrica acrescenta é o jeito de jogar essa história: o medo de não estar olhando, mesmo quando a câmera ainda mostra o corredor; a lanterna desenhando no chão quem está de vigia; a pilha que acaba e obriga a escolher quando acender; o grão de filme sobre o escuro; o breu, fora do cone, como o lugar onde o Sanatório, o jardim e o navio podem mudar; e um caminho longo o bastante para a partida passar de duas horas sem que o fim mude.
